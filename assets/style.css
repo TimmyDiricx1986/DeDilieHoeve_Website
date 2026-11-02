@@ -257,12 +257,70 @@ section { padding: clamp(40px, 6vw, 72px) 0; }
 .article-head { padding-bottom: 0; }
 .article-head .post-meta { margin-bottom: 1.5rem; }
 .article-cover img { border-radius: 18px; width: 100%; max-height: 520px; object-fit: cover; }
-.prose h2 { font-size: 1.7rem; margin-top: 1.8em; }
+/* Leesbare blogteksten */
+.prose { font-size: 1.15rem; line-height: 1.75; }
+.prose p { margin-bottom: 1.1em; }
+.prose .lead { font-size: 1.32rem; line-height: 1.6; color: var(--green-dark); font-family: var(--font-head); }
+.prose strong { color: var(--green-darkest); font-weight: 700; }
+.prose h2 {
+  font-size: clamp(1.45rem, 2.6vw, 1.75rem); margin: 2.2em 0 .7em; padding-top: .9em;
+  border-top: 1px solid var(--line); scroll-margin-top: 120px;
+}
 .prose h3 { font-size: 1.3rem; margin-top: 1.5em; }
-.prose ul, .prose ol { padding-left: 1.3em; margin: 0 0 1.2em; }
-.prose li { margin-bottom: .35em; }
+.prose ul, .prose ol { padding-left: 1.3em; margin: 0 0 1.3em; }
+.prose li { margin-bottom: .45em; }
 .prose img { border-radius: 14px; margin: 1.5em 0; }
-.prose .callout { background: var(--bg-alt); border-radius: var(--radius); padding: 18px 22px; margin: 1.5em 0; }
+.prose .callout {
+  background: var(--bg-alt); border-left: 4px solid var(--leaf); border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 16px 22px; margin: 1.6em 0; font-family: var(--font-head); font-size: 1.2rem; line-height: 1.5; color: var(--green-dark);
+}
+.prose .callout strong { color: inherit; font-weight: 600; }
+
+/* Lijsten met icoon: ✓ voor herkenning/positief, × voor wat niet werkt */
+.prose ul.list-yes, .prose ul.list-no { list-style: none; padding-left: 0; }
+.prose ul.list-yes li, .prose ul.list-no li { position: relative; padding-left: 2.1em; }
+.prose ul.list-yes li::before, .prose ul.list-no li::before {
+  content: ""; position: absolute; left: 0; top: .28em; width: 1.35em; height: 1.35em; border-radius: 50%;
+  background: #e3e6c8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6230' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 62% no-repeat;
+}
+.prose ul.list-no li::before {
+  background: #f1e2d6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a5124' stroke-width='2.8' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center / 56% no-repeat;
+}
+
+/* Genummerde stappen */
+.prose ol.steps { list-style: none; padding: 0; counter-reset: stap; display: grid; gap: 12px; }
+.prose ol.steps li {
+  counter-increment: stap; position: relative; margin: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 20px 16px 68px; min-height: 60px;
+}
+.prose ol.steps li::before {
+  content: counter(stap); position: absolute; left: 18px; top: 14px;
+  width: 34px; height: 34px; border-radius: 50%; background: var(--olive); color: #fff;
+  display: grid; place-items: center; font-weight: 700; font-size: 1rem;
+}
+.prose ol.steps li strong { display: block; font-family: var(--font-head); font-size: 1.15rem; margin-bottom: .2em; color: var(--green-dark); }
+.prose ol.steps li strong:only-child { margin: .2em 0 0; }
+
+/* Tips als kaartjes */
+.prose ul.points { list-style: none; padding: 0; display: grid; gap: 12px; }
+.prose ul.points li { margin: 0; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--leaf); border-radius: 0 var(--radius) var(--radius) 0; padding: 14px 20px; }
+.prose ul.points li strong { display: block; font-family: var(--font-head); font-size: 1.15rem; color: var(--green-dark); margin-bottom: .15em; }
+
+/* Inhoudstafel */
+.toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 24px; margin: 1.8em 0 0; font-size: 1.02rem; }
+.toc-title { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .9rem; color: var(--olive); margin-bottom: .5em; }
+.toc ol { margin: 0; padding-left: 1.3em; }
+.toc li { margin-bottom: .25em; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+
+@media (max-width: 620px) {
+  .prose { font-size: 1.08rem; }
+  .prose .lead { font-size: 1.2rem; }
+  .prose ol.steps li { padding-left: 60px; }
+  .prose ol.steps li::before { left: 14px; }
+}
 .prose .inline-cta { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; margin: 2em 0; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
 .prose .inline-cta strong { font-family: var(--font-head); font-size: 1.15rem; color: var(--green-dark); }
 .back-link { display: inline-block; margin-bottom: 1.5rem; font-weight: 600; text-decoration: none; }
