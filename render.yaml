@@ -15,7 +15,7 @@ services:
         value: strict-origin-when-cross-origin
       - path: /assets/*
         name: Cache-Control
-        value: public, max-age=604800
+        value: no-cache
     routes:
       # Oude Wix-adressen doorsturen naar de nieuwe pagina's (behoudt je Google-ranking)
       - type: redirect
