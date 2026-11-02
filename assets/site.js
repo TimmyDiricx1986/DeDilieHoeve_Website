@@ -70,7 +70,7 @@ function loadCal() {
   Cal("init", "dilie", { origin: "https://cal.com" });
   Cal.ns.dilie("ui", {
     theme: "light",
-    cssVarsPerTheme: { light: { "cal-brand": "#b5733f" } },
+    cssVarsPerTheme: { light: { "cal-brand": "#3c4521" } },
     hideEventTypeDetails: false,
     layout: "month_view",
   });
