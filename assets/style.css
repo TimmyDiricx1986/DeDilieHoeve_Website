@@ -119,15 +119,15 @@ p { margin: 0 0 1em; }
 }
 
 /* Secties */
-section { padding: clamp(56px, 8vw, 96px) 0; }
+section { padding: clamp(40px, 6vw, 72px) 0; }
 .section-alt { background: var(--bg-alt); }
 .section-green { background: var(--green-dark); color: #eef0e2; }
 .section-green h2, .section-green h3 { color: #fff; }
 .section-green .eyebrow { color: var(--leaf-light); }
-.section-head { max-width: 680px; margin-bottom: 2.5rem; }
+.section-head { max-width: 680px; margin-bottom: 1.8rem; }
 
 /* Hero */
-.hero { padding-top: clamp(40px, 6vw, 72px); }
+.hero { padding-top: clamp(28px, 4.5vw, 52px); }
 .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
 .hero-grid > div:first-child > .eyebrow { display: block; margin-top: 0; }
 .hero p.lead { font-size: 1.25rem; color: var(--ink-soft); max-width: 34em; }
