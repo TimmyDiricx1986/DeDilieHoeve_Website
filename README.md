@@ -37,7 +37,7 @@ De afbeeldingen staan nu nog op de servers van Wix. Kopieer ze één keer naar j
 > Werken de doorverwijzingen uit `render.yaml` niet? Voeg ze dan toe in het Render-dashboard onder **Redirects/Rewrites** (type *Redirect*).
 
 ### 4. Online boeken instellen met Cal.com
-1. Maak een gratis account op [cal.com](https://cal.com) met gebruikersnaam **dediliehoeve**
+1. Maak een gratis account op [cal.com](https://cal.com) (gebruikersnaam **dedilie-hoeve-ejjva4**)
    (andere naam? Pas `CAL_USERNAME` bovenaan in `assets/site.js` aan).
 2. Koppel je agenda (Google/Outlook) zodat je enkel vrije momenten aanbiedt.
 3. Maak twee afspraaktypes:

@@ -1,7 +1,7 @@
 /* De Dilie Hoeve — kleine scripts voor menu en online boeken */
 
 /* ===== INSTELLINGEN — pas hier aan ===== */
-const CAL_USERNAME = "dediliehoeve";          // je gebruikersnaam op cal.com
+const CAL_USERNAME = "dedilie-hoeve-ejjva4";          // je gebruikersnaam op cal.com
 const CAL_EVENTS = {
   fundament: "fundament-scan",                 // gratis kennismaking (1 u)
   signature: "dilie-signature",                // betaald traject, 5 sessies
