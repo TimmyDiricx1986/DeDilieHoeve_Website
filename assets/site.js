@@ -4,8 +4,13 @@
 const CAL_USERNAME = "dedilie-hoeve-ejjva4";          // je gebruikersnaam op cal.com
 const CAL_EVENTS = {
   fundament: "fundament-scan",                 // gratis kennismaking (1 u)
-  signature: "dilie-signature",                // betaald traject, 5 sessies
+  signature: "dilie-signature",                // 5 sessies inplannen (na betaling)
 };
+// Stripe-betaallink voor het pakket De Dilie signature (5 sessies, €185).
+// Na betaling stuurt Stripe de klant door naar /signature-inplannen/
+const STRIPE_SIGNATURE_LINK = "";
+const WHATSAPP_SIGNATURE = "https://wa.me/32498471767?text=" +
+  encodeURIComponent("Hallo Timmy, ik heb interesse in De Dilie signature (5 sessies).");
 /* ======================================= */
 
 // Mobiel menu
@@ -19,8 +24,26 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Alle boekknoppen krijgen de juiste Cal.com-link
-  document.querySelectorAll("[data-book]").forEach((el) => {
+  // Knop voor het pakket: eerst betalen via Stripe
+  document.querySelectorAll('[data-book="signature"]').forEach((el) => {
+    el.setAttribute("href", STRIPE_SIGNATURE_LINK || WHATSAPP_SIGNATURE);
+    if (!STRIPE_SIGNATURE_LINK) { el.setAttribute("target", "_blank"); el.setAttribute("rel", "noopener"); }
+  });
+
+  // Agenda rechtstreeks in de pagina (pagina na betaling)
+  const inline = document.querySelector("[data-cal-inline]");
+  if (inline) {
+    loadCal();
+    Cal.ns.dilie("inline", {
+      elementOrSelector: inline,
+      calLink: `${CAL_USERNAME}/${CAL_EVENTS[inline.dataset.calInline]}`,
+      layout: "month_view",
+      config: { theme: "light" },
+    });
+  }
+
+  // Overige boekknoppen openen de Cal.com-agenda
+  document.querySelectorAll('[data-book]:not([data-book="signature"])').forEach((el) => {
     const slug = CAL_EVENTS[el.dataset.book];
     if (!slug) return;
     const link = `${CAL_USERNAME}/${slug}`;
@@ -38,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Cal.com-script alleen laden op pagina's met een boekknop
-  if (document.querySelector("[data-book]")) loadCal();
+  if (document.querySelector('[data-book]:not([data-book="signature"])') && !window.Cal) loadCal();
 });
 
 function loadCal() {
