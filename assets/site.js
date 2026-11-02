@@ -8,7 +8,7 @@ const CAL_EVENTS = {
 };
 // Stripe-betaallink voor het pakket De Dilie signature (5 sessies, €185).
 // Na betaling stuurt Stripe de klant door naar /signature-inplannen/
-const STRIPE_SIGNATURE_LINK = "";
+const STRIPE_SIGNATURE_LINK = "https://buy.stripe.com/5kQ9AT7f03ll6n0cfZ6g802";
 const WHATSAPP_SIGNATURE = "https://wa.me/32498471767?text=" +
   encodeURIComponent("Hallo Timmy, ik heb interesse in De Dilie signature (5 sessies).");
 /* ======================================= */
