@@ -1,0 +1,59 @@
+# Render Blueprint voor dediliehoeve.be (statische site, gratis plan)
+services:
+  - type: web
+    name: dediliehoeve
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800
+    routes:
+      # Oude Wix-adressen doorsturen naar de nieuwe pagina's (behoudt je Google-ranking)
+      - type: redirect
+        source: /home
+        destination: /
+      - type: redirect
+        source: /online-boeken
+        destination: /boeken/
+      - type: redirect
+        source: /booking-calendar/de-fundament-scan
+        destination: /boeken/#fundament-scan
+      - type: redirect
+        source: /booking-calendar/de-dilie-signature-vertrouwenstraject
+        destination: /boeken/#dilie-signature
+      - type: redirect
+        source: /booking-calendar/*
+        destination: /boeken/
+      - type: redirect
+        source: /service-page/*
+        destination: /boeken/
+      - type: redirect
+        source: /post/:slug
+        destination: /blog/:slug/
+      - type: redirect
+        source: /blog/tags/*
+        destination: /blog/
+      - type: redirect
+        source: /profile/*
+        destination: /
+      - type: redirect
+        source: /blank
+        destination: /privacybeleid/
+      - type: redirect
+        source: /blank-1
+        destination: /toegankelijkheid/
+      - type: redirect
+        source: /blank-2
+        destination: /algemene-voorwaarden/
+      - type: redirect
+        source: /blank-3
+        destination: /terugbetaalbeleid/
