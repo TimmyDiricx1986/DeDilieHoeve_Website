@@ -19,7 +19,7 @@
   --radius: 14px;
   --shadow: 0 10px 30px -18px rgba(35, 38, 31, .35);
   --max: 1120px;
-  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-head: "Lora", Georgia, "Times New Roman", serif;
   --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -42,10 +42,10 @@ a:hover { color: var(--olive); }
 h1, h2, h3, h4 {
   font-family: var(--font-head);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.25;
   color: var(--green-dark);
   margin: 0 0 .6em;
-  letter-spacing: -.01em;
+  letter-spacing: 0;
 }
 h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
 h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); }
