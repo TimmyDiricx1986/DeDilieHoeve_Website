@@ -1,16 +1,24 @@
 /**
- * De Dilie Hoeve — Cal.com-boekingen als bericht in de Telegram-groep
+ * De Dilie Hoeve — melding bij elke Cal.com-boeking via WhatsApp (CallMeBot) en/of Telegram
  *
  * Werking: Cal.com stuurt bij elke boeking, annulering of verzetting een seintje
- * (webhook) naar dit script. Het script zet een bericht in de Telegram-groep.
+ * (webhook) naar dit script. Het script stuurt een WhatsApp naar je eigen nummer
+ * (gratis via CallMeBot) en/of zet een bericht in een Telegram-groep.
  *
  * Installatie: zie integraties/README.md in de repository.
  */
 
 // ===== INSTELLINGEN =====
-const TELEGRAM_TOKEN = 'PLAK_HIER_JE_BOT_TOKEN';   // van @BotFather, bv. 123456789:AAH...
-const TELEGRAM_GROEP_ID = '';                         // wordt ingevuld via zoekGroepId(), bv. -1001234567890
 const GEHEIM = 'kies-zelf-een-lang-woord-zonder-spaties'; // moet ook achteraan de webhook-URL in Cal.com
+
+// WhatsApp naar je eigen nummer via CallMeBot (laat leeg om niet te gebruiken)
+const WHATSAPP_NUMMER = '+32498471767';   // jouw gsm-nummer, met +32
+const CALLMEBOT_KEY = '';                 // de code die CallMeBot je via WhatsApp stuurt
+const WHATSAPP_KORT = false;              // true = zonder telefoon, e-mail en adres van de klant
+
+// Telegram-groep (optioneel, laat leeg om niet te gebruiken)
+const TELEGRAM_TOKEN = '';                // van @BotFather, bv. 123456789:AAH...
+const TELEGRAM_GROEP_ID = '';             // via zoekGroepId(), bv. -1001234567890
 // ========================
 
 const NAMEN = {
@@ -35,13 +43,26 @@ function doPost(e) {
   // Cal.com stuurt bij het instellen soms een testping
   if (data.triggerEvent === 'PING' || !data.payload) return antwoord('ok');
 
-  const tekst = maakBericht(data.triggerEvent, data.payload);
-  if (tekst) stuurNaarTelegram(tekst);
+  verstuur(data.triggerEvent, data.payload);
   return antwoord('ok');
 }
 
+/** Stuurt de melding naar alle ingestelde kanalen. */
+function verstuur(soort, b) {
+  const resultaten = [];
+  const volledig = maakBericht(soort, b, false);
+  if (!volledig) return resultaten;
+  if (CALLMEBOT_KEY && WHATSAPP_NUMMER) {
+    resultaten.push(stuurNaarWhatsApp(WHATSAPP_KORT ? maakBericht(soort, b, true) : volledig));
+  }
+  if (TELEGRAM_TOKEN && TELEGRAM_GROEP_ID) {
+    resultaten.push(stuurNaarTelegram(volledig));
+  }
+  return resultaten;
+}
+
 /** Bouwt het bericht op uit de gegevens van Cal.com. */
-function maakBericht(soort, b) {
+function maakBericht(soort, b, kort) {
   const kop = {
     BOOKING_CREATED: '🐴 <b>Nieuwe boeking</b>',
     BOOKING_RESCHEDULED: '🔁 <b>Boeking verzet</b>',
@@ -61,11 +82,13 @@ function maakBericht(soort, b) {
   const regels = [
     kop + ': ' + html(type),
     '📅 ' + html(datum(b.startTime, b.endTime)),
-    '👤 ' + html(naam) + (telefoon ? ' · ' + html(telefoon) : ''),
+    '👤 ' + html(naam) + (telefoon && !kort ? ' · ' + html(telefoon) : ''),
   ];
-  if (email) regels.push('✉️ ' + html(email));
-  if (adres) regels.push('📍 ' + html(adres));
-  if (opmerking) regels.push('📝 ' + html(opmerking));
+  if (!kort) {
+    if (email) regels.push('✉️ ' + html(email));
+    if (adres) regels.push('📍 ' + html(adres));
+    if (opmerking) regels.push('📝 ' + html(opmerking));
+  }
   if (soort === 'BOOKING_CANCELLED' && b.cancellationReason) {
     regels.push('💬 Reden: ' + html(b.cancellationReason));
   }
@@ -122,13 +145,30 @@ function stuurNaarTelegram(tekst) {
   return res.getResponseCode();
 }
 
+/** WhatsApp naar je eigen nummer via CallMeBot (gratis voor persoonlijk gebruik). */
+function stuurNaarWhatsApp(tekstHtml) {
+  const tekst = tekstHtml
+    .replace(/<b>(.*?)<\/b>/g, '*$1*')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const url = 'https://api.callmebot.com/whatsapp.php' +
+    '?phone=' + encodeURIComponent(WHATSAPP_NUMMER) +
+    '&text=' + encodeURIComponent(tekst) +
+    '&apikey=' + encodeURIComponent(CALLMEBOT_KEY);
+  const res = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) {
+    console.error('CallMeBot gaf een fout: ' + res.getContentText());
+  }
+  return res.getResponseCode();
+}
+
 function antwoord(tekst) {
   return ContentService.createTextOutput(tekst);
 }
 
 // ===== HULPFUNCTIES OM UIT TE VOEREN TIJDENS HET INSTELLEN =====
 
-/** Stap 1: toont het ID van de groep(en) waarin je bot zit. */
+/** Enkel voor Telegram: toont het ID van de groep(en) waarin je bot zit. */
 function zoekGroepId() {
   const res = UrlFetchApp.fetch('https://api.telegram.org/bot' + TELEGRAM_TOKEN + '/getUpdates', { muteHttpExceptions: true });
   const data = JSON.parse(res.getContentText());
@@ -151,7 +191,7 @@ function zoekGroepId() {
   console.log('Kopieer het ID (met het minteken) naar TELEGRAM_GROEP_ID bovenaan.');
 }
 
-/** Stap 2: stuurt een proefbericht met een verzonnen boeking. */
+/** Stuurt een proefbericht met een verzonnen boeking naar alle ingestelde kanalen. */
 function proefbericht() {
   const voorbeeld = {
     type: 'fundament-scan',
@@ -160,6 +200,8 @@ function proefbericht() {
     attendees: [{ name: 'Proefklant (dit is een test)', email: 'test@voorbeeld.be' }],
     responses: { location: { value: { value: 'attendeeInPerson', optionValue: 'Voorbeeldstraat 1, Herentals' } } },
   };
-  const code = stuurNaarTelegram(maakBericht('BOOKING_CREATED', voorbeeld));
-  console.log(code === 200 ? 'Gelukt! Kijk in je Telegram-groep.' : 'Mislukt, zie de foutmelding hierboven.');
+  const codes = verstuur('BOOKING_CREATED', voorbeeld);
+  if (!codes.length) console.log('Niets verstuurd: vul CALLMEBOT_KEY (WhatsApp) of de Telegram-gegevens in.');
+  else if (codes.every((c) => c === 200)) console.log('Gelukt! Kijk op je gsm.');
+  else console.log('Er ging iets mis, zie de foutmelding hierboven.');
 }
