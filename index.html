@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=3">
-<script src="/assets/site.js?v=3" defer></script>
+<link rel="stylesheet" href="/assets/style.css?v=4">
+<script src="/assets/site.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
@@ -130,11 +130,28 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Ervaringen</span><h2>Wat onze klanten zeggen</h2></div>
-    <div class="testimonials">
-      <figure class="testimonial"><blockquote>Ik heb niet de standaard springpaarden, maar door Timmy's professionele aanpak kunnen we met rust en vooral vertrouwen genieten van elkaar, zowel op training als op wedstrijd. Ook in de dressuur zijn we enorm vooruitgegaan, omdat Timmy werkt op rust, ontspanning en correct gebruik van het lichaam van paard en ruiter.</blockquote><figcaption>Jorina</figcaption></figure>
-      <figure class="testimonial"><blockquote>Timmy's aanpak is uniek: hij voelt precies aan wat mijn jonge paard nodig heeft, maar ook wat de ruiter nodig heeft. Ik voel me nu veel zekerder met de basis, dankzij zijn geduldige begeleiding.</blockquote><figcaption>Kim</figcaption></figure>
-      <figure class="testimonial"><blockquote>Door Timmy's rustige aanpak heb ik terug vertrouwen gekregen in het springen met al mijn paarden. Van een onzekere ruiter durf ik nu te zeggen dat ik met meer zelfvertrouwen en rust de ring binnenrijd.</blockquote><figcaption>Sharon</figcaption></figure>
+    <div class="reviews-head">
+      <div class="section-head"><span class="eyebrow">Ervaringen</span><h2>Wat onze klanten zeggen</h2></div>
+      <div class="reviews-nav" hidden>
+        <span class="reviews-count" aria-live="polite"></span>
+        <button class="reviews-btn" data-dir="-1" aria-label="Vorige ervaring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="reviews-btn" data-dir="1" aria-label="Volgende ervaring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <!-- Nieuwe ervaring toevoegen: kopieer een <figure class="review"> en pas naam, beginletter en tekst aan. -->
+    <div class="reviews" tabindex="0" aria-label="Ervaringen van klanten">
+        <figure class="review">
+          <blockquote><p>Ik heb niet de standaard springpaarden, maar door Timmy's professionele aanpak kunnen we met rust en vooral vertrouwen genieten van elkaar, zowel op training als op wedstrijd. Ook in de dressuur zijn we enorm vooruitgegaan, omdat Timmy werkt op rust, ontspanning en correct gebruik van het lichaam van paard en ruiter.</p></blockquote>
+          <figcaption><span class="review-avatar" aria-hidden="true">J</span><span class="review-name">Jorina</span></figcaption>
+        </figure>
+        <figure class="review">
+          <blockquote><p>Timmy's aanpak is uniek: hij voelt precies aan wat mijn jonge paard nodig heeft, maar ook wat de ruiter nodig heeft. Ik voel me nu veel zekerder met de basis, dankzij zijn geduldige begeleiding.</p></blockquote>
+          <figcaption><span class="review-avatar" aria-hidden="true">K</span><span class="review-name">Kim</span></figcaption>
+        </figure>
+        <figure class="review">
+          <blockquote><p>Door Timmy's rustige aanpak heb ik terug vertrouwen gekregen in het springen met al mijn paarden. Van een onzekere ruiter durf ik nu te zeggen dat ik met meer zelfvertrouwen en rust de ring binnenrijd.</p></blockquote>
+          <figcaption><span class="review-avatar" aria-hidden="true">S</span><span class="review-name">Sharon</span></figcaption>
+        </figure>
     </div>
   </div>
 </section>

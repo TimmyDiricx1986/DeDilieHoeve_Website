@@ -24,6 +24,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Ervaringen: "Lees verder" bij lange teksten en pijltjes om te schuiven
+  initReviews();
+
   // Knop voor het pakket: eerst betalen via Stripe
   document.querySelectorAll('[data-book="signature"]').forEach((el) => {
     el.setAttribute("href", STRIPE_SIGNATURE_LINK || WHATSAPP_SIGNATURE);
@@ -97,4 +100,51 @@ function loadCal() {
     hideEventTypeDetails: false,
     layout: "month_view",
   });
+}
+
+function initReviews() {
+  const lijst = document.querySelector(".reviews");
+  if (!lijst) return;
+  const kaarten = [...lijst.querySelectorAll(".review")];
+
+  // Lange ervaringen inkorten met een knop "Lees verder"
+  kaarten.forEach((k) => {
+    const p = k.querySelector("blockquote p");
+    k.classList.add("is-long");
+    if (p.scrollHeight <= p.clientHeight + 2) { k.classList.remove("is-long"); return; }
+    const knop = document.createElement("button");
+    knop.type = "button";
+    knop.className = "review-more";
+    knop.textContent = "Lees verder";
+    knop.setAttribute("aria-expanded", "false");
+    knop.addEventListener("click", () => {
+      const open = k.classList.toggle("is-open");
+      knop.textContent = open ? "Minder tonen" : "Lees verder";
+      knop.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    k.querySelector("blockquote").after(knop);
+  });
+
+  // Pijltjes en teller, alleen als niet alles tegelijk zichtbaar is
+  const nav = document.querySelector(".reviews-nav");
+  const teller = nav.querySelector(".reviews-count");
+  const [vorige, volgende] = nav.querySelectorAll(".reviews-btn");
+  const stap = () => kaarten[0].getBoundingClientRect().width + parseFloat(getComputedStyle(lijst).columnGap || 0);
+  const bijwerken = () => {
+    const past = lijst.scrollWidth <= lijst.clientWidth + 2;
+    nav.hidden = past;
+    if (past) return;
+    const zichtbaar = Math.max(1, Math.round(lijst.clientWidth / stap()));
+    const eerste = Math.round(lijst.scrollLeft / stap());
+    const laatste = Math.min(kaarten.length, eerste + zichtbaar);
+    teller.textContent = (zichtbaar > 1 ? (eerste + 1) + "–" + laatste : laatste) + " / " + kaarten.length;
+    vorige.disabled = lijst.scrollLeft <= 2;
+    volgende.disabled = lijst.scrollLeft + lijst.clientWidth >= lijst.scrollWidth - 2;
+  };
+  [vorige, volgende].forEach((b) => b.addEventListener("click", () => {
+    lijst.scrollBy({ left: Number(b.dataset.dir) * stap(), behavior: "smooth" });
+  }));
+  lijst.addEventListener("scroll", () => requestAnimationFrame(bijwerken), { passive: true });
+  window.addEventListener("resize", bijwerken);
+  bijwerken();
 }
