@@ -399,3 +399,5 @@ section { padding: clamp(40px, 6vw, 72px) 0; }
 
 :focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+.footer-company { font-size: .92rem; line-height: 1.55; opacity: .85; margin-top: 1em; }
